@@ -1,0 +1,49 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+    <div class="container footer-content">
+        <p>&copy; {year} Rick Boshae</p>
+
+        <nav aria-label="External links">
+            <a
+                href="https://github.com/RBoshae"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                GitHub
+            </a>
+        </nav>
+    </div>
+</footer>
+
+<style>
+    .site-footer {
+        border-top: 1px solid var(--color-border);
+        color: var(--color-text-muted);
+        font-size: 0.875rem;
+    }
+
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-block: var(--space-md);
+        gap: var(--space-sm);
+        flex-wrap: wrap;
+    }
+
+    nav {
+        display: flex;
+        gap: var(--space-md);
+    }
+
+    nav a {
+        color: var(--color-text-muted);
+    }
+
+    nav a:hover {
+        color: var(--color-accent);
+    }
+</style>
