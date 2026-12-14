@@ -90,17 +90,26 @@ export const experience: Experience[] = [
         endDate: "May 2017",
 
         description:
-            "Participated in undergraduate research within the Embedded Systems Lab, developing foundational experience in computer science research and embedded systems.",
+            "Conducted undergraduate research in digital microfluidics at the Embedded Systems Lab under the guidance of Dr. Philip Brisk, exploring programming language design for scientific experimentation.",
 
         highlights: [
-            "Participated in academic research within the Embedded Systems Lab.",
+            "Explored the design of a domain-specific programming language to enable chemists and scientists to program digital microfluidic experiments.",
+
+            "Investigated software abstractions for manipulating fluid droplets on custom electrode-based hardware.",
+
+            "Conducted independent research into digital microfluidics, embedded systems, and programming language design.",
+
+            "Presented research findings and technical concepts to academic peers.",
 
             "Received the Summer Bridge to Research Grant in 2016.",
         ],
 
         technologies: [
+            "Digital Microfluidics",
+            "Domain-Specific Languages",
+            "Programming Language Design",
             "Embedded Systems",
-            "Computer Science Research",
+            "Electrowetting",
         ],
     },
 ];

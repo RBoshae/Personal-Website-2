@@ -78,12 +78,13 @@ export const skills: SkillCategory[] = [
     {
         title: "Application & Hardware Integration",
         description:
-            "Graphical application development and integration between software and hardware systems.",
+            "Graphical application development, embedded systems, and integration between software and hardware.",
         technologies: [
             "Qt",
             "GUI Development",
             "Embedded Systems",
             "Hardware-Software Integration",
+            "Domain-Specific Languages",
         ],
     },
     {
