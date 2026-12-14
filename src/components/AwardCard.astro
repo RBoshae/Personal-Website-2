@@ -1,0 +1,59 @@
+---
+import type { Award } from "../data/awards";
+
+interface Props {
+    award: Award;
+}
+
+const { award } = Astro.props;
+---
+
+<article class="award-card">
+    <div class="award-heading">
+        <h3>{award.title}</h3>
+        <span class="year">{award.year}</span>
+    </div>
+
+    <p class="organization">{award.organization}</p>
+
+    <p class="description">{award.description}</p>
+</article>
+
+<style>
+    .award-card {
+        padding: var(--space-md);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--border-radius);
+    }
+
+    .award-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+    }
+
+    h3 {
+        margin: 0;
+        color: var(--color-text);
+    }
+
+    .year {
+        color: var(--color-text-muted);
+        font-size: 0.875rem;
+    }
+
+    .organization {
+        color: var(--color-accent);
+        font-weight: 500;
+        margin-block: var(--space-sm);
+    }
+
+    .description {
+        color: var(--color-text-muted);
+        line-height: 1.6;
+        margin-bottom: 0;
+    }
+</style>

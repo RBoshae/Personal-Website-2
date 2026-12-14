@@ -1,6 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import EducationCard from "../components/EducationCard.astro";
+import AwardCard from "../components/AwardCard.astro";
+
 import { site } from "../data/site";
+import { education } from "../data/education";
+import { awards } from "../data/awards";
 ---
 
 <BaseLayout
@@ -87,21 +92,26 @@ import { site } from "../data/site";
     <section>
         <h2>Education</h2>
 
-        <article class="education-card">
-            <h3>University of California, Riverside</h3>
-
-            <p class="degree">
-                Bachelor of Science in Computer Science
-            </p>
-
-            <p class="muted">2016 – 2018</p>
-
-            <p>
-                Graduated with High Honors.
-            </p>
-        </article>
+        <div class="education-grid">
+            {
+                education.map((entry) => (
+                    <EducationCard education={entry} />
+                ))
+            }
+        </div>
     </section>
 
+    <section>
+        <h2>Honors & Awards</h2>
+
+        <div class="awards-grid">
+            {
+                awards.map((award) => (
+                    <AwardCard award={award} />
+                ))
+            }
+        </div>
+    </section>
     <section>
         <h2>Current Technical Interests</h2>
 
@@ -249,5 +259,19 @@ import { site } from "../data/site";
         background: var(--color-accent);
         color: var(--color-background);
         text-decoration: none;
+    }
+
+    .education-grid {
+        display: grid;
+        gap: var(--space-md);
+    }
+
+    .awards-grid {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, 300px), 1fr)
+        );
+        gap: var(--space-md);
     }
 </style>
