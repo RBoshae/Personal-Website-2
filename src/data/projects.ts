@@ -20,6 +20,8 @@ export interface Project {
     featured: boolean;
     repository?: string;
     website?: string;
+    image?: string;
+    imageAlt?: string;
 }
 
 export const projects: Project[] = [
@@ -145,6 +147,9 @@ export const projects: Project[] = [
         status: "completed",
         category: "academic",
         featured: false,
+        image: "/images/projects/airline-database.jpg",
+        imageAlt: "Airline Database Management System",
+        repository:"https://github.com/RBoshae/Airline-Database-Management-System"
     },
 
     {
@@ -169,6 +174,9 @@ export const projects: Project[] = [
         status: "completed",
         category: "academic",
         featured: false,
+        image: "/images/projects/breakout.png",
+        imageAlt: "Breakout Game",
+        repository:"https://github.com/Rboshae/Breakout"
     },
 
     {
@@ -194,6 +202,9 @@ export const projects: Project[] = [
         status: "completed",
         category: "academic",
         featured: false,
+        image: "/images/projects/feature-selection.jpg",
+        imageAlt: "Feature Selection Optimizer",
+        repository:"https://github.com/RBoshae/Feature-Selection-Optimizer"
     },
 
     {
@@ -218,6 +229,9 @@ export const projects: Project[] = [
         status: "completed",
         category: "academic",
         featured: false,
+        image: "/images/projects/huddle.png",
+        imageAlt: "Huddle Web Application",
+        repository:"https://github.com/RBoshae/Huddle"
     },
 ];
 

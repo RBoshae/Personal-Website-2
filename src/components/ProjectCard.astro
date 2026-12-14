@@ -19,6 +19,15 @@ const Heading = compact ? "h3" : "h2";
 ---
 
 <article class="project-card">
+    {project.image && (
+        <img
+            class="project-image"
+            src={project.image}
+            alt={project.imageAlt ?? ""}
+            loading="lazy"
+            decoding="async"
+        />
+    )}
     <header>
         <Heading class="project-title">
             {project.title}
@@ -166,5 +175,14 @@ const Heading = compact ? "h3" : "h2";
 
     .links:empty {
         display: none;
+    }
+
+    .project-image {
+        display: block;
+        width: 100%;
+        aspect-ratio: 7 / 4;
+        object-fit: contain;
+        border-radius: 6px;
+        margin-bottom: 1.25rem;
     }
 </style>
