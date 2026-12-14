@@ -1,7 +1,7 @@
 {
-  "name": "portfolio-astro",
+  "name": "rick-boshae-portfolio",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "engines": {
     "node": ">=22.23.4"
   },
@@ -20,5 +20,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "typescript": "^6.0.3"
-  }
+  },
+  "private": true,
+  "description": "Professional software engineering portfolio for Rick Boshae",
+  "author": "Rick Boshae"
 }
