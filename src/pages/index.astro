@@ -1,41 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import TechnicalExpertise from "../components/TechnicalExpertise.astro";
 ---
 
-<BaseLayout title="Rick Boshae | Software Engineer">
-    <section class="hero">
-        <p class="eyebrow">Software Engineer</p>
-
-        <h1>Rick Boshae</h1>
-
-        <p class="description">
-            Building reliable software with an emphasis on
-            performance, maintainability, and thoughtful engineering.
-        </p>
-    </section>
+<BaseLayout
+    title="Rick Boshae | Software Engineer"
+    description="Software engineer specializing in C++, Linux, backend systems, and performance-oriented software development."
+>
+    <Hero />
+    <TechnicalExpertise />
 </BaseLayout>
-
-<style>
-    .hero {
-        min-height: 75vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-
-    .eyebrow {
-        color: var(--color-accent);
-        font-family: var(--font-mono);
-    }
-
-    h1 {
-        font-size: clamp(3rem, 8vw, 6rem);
-        margin: 0;
-    }
-
-    .description {
-        max-width: 650px;
-        font-size: 1.25rem;
-        color: var(--color-text-muted);
-    }
-</style>
