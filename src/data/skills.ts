@@ -6,39 +6,92 @@ export interface SkillCategory {
 
 export const skills: SkillCategory[] = [
     {
-        title: "Systems & Backend Engineering",
+        title: "Programming Languages",
         description:
-            "Developing reliable and maintainable software for Linux environments.",
+            "Languages used for systems programming, backend development, scripting, and data analysis.",
         technologies: [
             "C++",
+            "Python",
+            "Perl",
+            "SQL",
+        ],
+    },
+    {
+        title: "Systems & Backend Engineering",
+        description:
+            "Development and optimization of reliable, performance-oriented software systems.",
+        technologies: [
             "Linux",
-            "Networking",
+            "Backend Development",
+            "Performance Optimization",
+            "Systems Programming",
+            "Distributed Systems",
+        ],
+    },
+    {
+        title: "Networking & Communication",
+        description:
+            "Network communication, data serialization, and application integration.",
+        technologies: [
+            "TCP/IP",
+            "HTTP",
+            "JSON",
             "Protocol Buffers",
             "libcurl",
         ],
     },
     {
-        title: "Build & Developer Tooling",
+        title: "Build Systems & Debugging",
         description:
-            "Building efficient development workflows and debugging complex systems.",
+            "Tools for building, maintaining, debugging, and investigating software.",
         technologies: [
             "CMake",
             "GDB",
+            "gdbserver",
             "Git",
-            "Docker",
-            "Jenkins",
+        ],
+    },
+    {
+        title: "Testing & Software Quality",
+        description:
+            "Automated testing, software validation, and technical diagnostics.",
+        technologies: [
+            "CxxTest",
+            "pytest",
+            "Automated Testing",
+            "Software Diagnostics",
         ],
     },
     {
         title: "Data & Infrastructure",
         description:
-            "Working with data pipelines, service infrastructure, and automation.",
+            "Data processing, infrastructure management, and development automation.",
         technologies: [
             "Kafka",
-            "SQL",
             "Snowflake",
-            "NGINX",
+            "Docker",
+            "Jenkins",
             "Puppet",
+            "NGINX",
+        ],
+    },
+    {
+        title: "Application & Hardware Integration",
+        description:
+            "Graphical application development and integration between software and hardware systems.",
+        technologies: [
+            "Qt",
+            "GUI Development",
+            "Embedded Systems",
+            "Hardware-Software Integration",
+        ],
+    },
+    {
+        title: "Currently Exploring",
+        description:
+            "Expanding my knowledge of memory-safe systems programming, ownership, and concurrency.",
+        technologies: [
+            "Rust",
         ],
     },
 ];
