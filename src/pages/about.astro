@@ -1,10 +1,119 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const principles = [
+    {
+        title: "Maintainability",
+        description:
+            "Software should be understandable, extensible, and practical to maintain.",
+    },
+    {
+        title: "Reliability",
+        description:
+            "Software should behave predictably, including when failures occur.",
+    },
+    {
+        title: "Performance",
+        description:
+            "Optimization should be guided by measurement and an understanding of system behavior.",
+    },
+    {
+        title: "Continuous Learning",
+        description:
+            "Engineering requires curiosity, experimentation, and a willingness to improve.",
+    },
+];
 ---
 
-<BaseLayout title="About | Rick Boshae">
+<BaseLayout
+    title="About | Rick Boshae"
+    description="My background, engineering philosophy, and technical interests."
+>
     <section>
-        <h1>About</h1>
-        <p>Coming soon.</p>
+        <h1>About Me</h1>
+
+        <div class="biography">
+            <p>
+                I'm a software engineer with a background in C++,
+                Linux, and backend software development.
+            </p>
+
+            <p>
+                My interests include systems programming, software
+                architecture, networking, debugging, and developer
+                tooling. I enjoy understanding how systems work
+                beneath their abstractions.
+            </p>
+
+            <p>
+                Outside of my professional work, I develop personal
+                software projects, experiment with self-hosted
+                infrastructure, and explore new programming languages
+                and technologies.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Engineering Philosophy</h2>
+
+        <div class="principles">
+            {principles.map((principle) => (
+                <article>
+                    <h3>{principle.title}</h3>
+                    <p>{principle.description}</p>
+                </article>
+            ))}
+        </div>
+    </section>
+
+    <section>
+        <h2>Currently Exploring</h2>
+
+        <p class="learning">
+            Rust, systems programming, memory safety, software
+            architecture, and self-hosted development environments.
+        </p>
     </section>
 </BaseLayout>
+
+<style>
+    h1 {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        letter-spacing: -0.03em;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    .biography,
+    .learning {
+        max-width: 750px;
+        color: var(--color-text-muted);
+        font-size: 1.125rem;
+    }
+
+    .principles {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: var(--space-md);
+    }
+
+    article {
+        padding: var(--space-md);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--border-radius);
+    }
+
+    article h3 {
+        color: var(--color-accent);
+        margin-top: 0;
+    }
+
+    article p {
+        color: var(--color-text-muted);
+    }
+</style>
