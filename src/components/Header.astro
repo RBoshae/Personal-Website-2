@@ -11,14 +11,18 @@ const currentPath = Astro.url.pathname;
 
 <header class="site-header">
     <div class="container header-content">
-        <a class="brand" href="/">RB.</a>
+        <a class="brand" href="/" aria-label="Rick Boshae — Home">
+            RB.
+        </a>
 
         <nav aria-label="Main navigation">
             {
                 links.map(({ label, href }) => (
                     <a
                         href={href}
-                        aria-current={currentPath === href ? "page" : undefined}
+                        aria-current={
+                            currentPath === href ? "page" : undefined
+                        }
                     >
                         {label}
                     </a>
@@ -43,10 +47,17 @@ const currentPath = Astro.url.pathname;
     }
 
     .brand {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
         font-family: var(--font-mono);
         font-size: 1.5rem;
         font-weight: 700;
         color: var(--color-accent);
+    }
+
+    .brand:hover {
+        text-decoration: none;
     }
 
     nav {
@@ -56,14 +67,41 @@ const currentPath = Astro.url.pathname;
     }
 
     nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
         color: var(--color-text-muted);
         font-size: 0.95rem;
-        transition: color 150ms ease;
+        transition: color var(--transition-fast);
     }
 
     nav a:hover,
     nav a[aria-current="page"] {
         color: var(--color-accent);
         text-decoration: none;
+    }
+
+    nav a[aria-current="page"] {
+        font-weight: 600;
+    }
+
+    /* Mobile layout */
+    @media (max-width: 600px) {
+        .header-content {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            padding-block: var(--space-sm);
+        }
+
+        nav {
+            width: 100%;
+            justify-content: space-between;
+            gap: var(--space-xs);
+        }
+
+        nav a {
+            font-size: 0.875rem;
+        }
     }
 </style>
