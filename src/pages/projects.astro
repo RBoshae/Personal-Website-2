@@ -1,0 +1,143 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
+
+const personalProjects = projects.filter(
+    (project) => project.category === "personal"
+);
+
+const academicProjects = projects.filter(
+    (project) => project.category === "academic"
+);
+
+const openSourceProjects = projects.filter(
+    (project) => project.category === "open-source"
+);
+---
+
+<BaseLayout
+    title="Projects | Rick Boshae"
+    description="Explore Rick Boshae's personal software engineering projects, technical experiments, and academic work."
+>
+    <section class="page-introduction">
+        <p class="eyebrow">Portfolio</p>
+
+        <h1>Engineering Projects</h1>
+
+        <p class="lead">
+            A collection of personal projects, technical explorations,
+            and academic work reflecting my interests in software
+            engineering, systems programming, and technology.
+        </p>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Personal Engineering Projects</h2>
+
+            <p>
+                Independent projects focused on solving practical
+                problems, exploring technologies, and developing
+                maintainable software solutions.
+            </p>
+        </div>
+
+        <div class="project-grid">
+            {
+                personalProjects.map((project) => (
+                    <ProjectCard project={project} compact={true} />
+                ))
+            }
+        </div>
+    </section>
+
+    {
+        openSourceProjects.length > 0 && (
+            <section>
+                <div class="section-heading">
+                    <h2>Open Source Projects</h2>
+
+                    <p>
+                        Contributions to collaborative software
+                        development and open source communities.
+                    </p>
+                </div>
+
+                <div class="project-grid">
+                    {
+                        openSourceProjects.map((project) => (
+                            <ProjectCard project={project} compact={true} />
+                        ))
+                    }
+                </div>
+            </section>
+        )
+    }
+
+    <section>
+        <div class="section-heading">
+            <h2>Academic Engineering Projects</h2>
+
+            <p>
+                Selected projects from my computer science education,
+                representing foundational experience in algorithms,
+                embedded systems, databases, and application development.
+            </p>
+        </div>
+
+        <div class="project-grid">
+            {
+                academicProjects.map((project) => (
+                    <ProjectCard project={project} compact={true} />
+                ))
+            }
+        </div>
+    </section>
+</BaseLayout>
+
+<style>
+    .page-introduction {
+        max-width: 800px;
+    }
+
+    .eyebrow {
+        color: var(--color-accent);
+        font-family: var(--font-mono);
+    }
+
+    h1 {
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        line-height: 1.1;
+        margin-block: var(--space-sm) var(--space-md);
+    }
+
+    .lead {
+        font-size: 1.25rem;
+        line-height: 1.8;
+        color: var(--color-text-muted);
+    }
+
+    .section-heading {
+        max-width: 800px;
+        margin-bottom: var(--space-lg);
+    }
+
+    .section-heading h2 {
+        margin-bottom: var(--space-sm);
+    }
+
+    .section-heading p {
+        color: var(--color-text-muted);
+        line-height: 1.8;
+    }
+
+    .project-grid {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, 320px), 1fr)
+        );
+        gap: var(--space-md);
+    }
+</style>

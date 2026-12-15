@@ -1,0 +1,82 @@
+---
+import { skills } from "../data/skills";
+---
+
+<section>
+    <h2>Technical Expertise</h2>
+
+    <p class="section-description">
+        Technologies and engineering disciplines I work with.
+    </p>
+
+    <div class="grid">
+        {
+            skills.map((category) => (
+                <article class="card">
+                    <h3>{category.title}</h3>
+
+                    <p>{category.description}</p>
+
+                    <ul class="technologies">
+                        {
+                            category.technologies.map((technology) => (
+                                <li>{technology}</li>
+                            ))
+                        }
+                    </ul>
+                </article>
+            ))
+        }
+    </div>
+</section>
+
+<style>
+    h2 {
+        font-size: 2rem;
+        margin-bottom: var(--space-xs);
+    }
+
+    .section-description {
+        color: var(--color-text-muted);
+        margin-bottom: var(--space-lg);
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+        gap: var(--space-md);
+    }
+
+    .card {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--border-radius);
+        padding: var(--space-md);
+    }
+
+    h3 {
+        margin-top: 0;
+    }
+
+    .card p {
+        color: var(--color-text-muted);
+    }
+
+    .technologies {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+        padding: 0;
+        list-style: none;
+    }
+
+    .technologies li {
+        padding: 0.25rem 0.65rem;
+        background: var(--color-background);
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+    }
+</style>

@@ -1,0 +1,52 @@
+---
+import ProjectCard from "./ProjectCard.astro";
+import { featuredProjects } from "../data/projects";
+---
+
+<section>
+    <header>
+        <div>
+            <h2>Featured Projects</h2>
+
+            <p>
+                Selected projects from my personal engineering work.
+            </p>
+        </div>
+
+        <a href="/projects/">View all projects →</a>
+    </header>
+
+    <div class="project-grid">
+        {featuredProjects.map((project) => (
+            <ProjectCard project={project} compact />
+        ))}
+    </div>
+</section>
+
+<style>
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+        margin-bottom: var(--space-lg);
+    }
+
+    h2 {
+        font-size: 2rem;
+        margin-bottom: var(--space-xs);
+    }
+
+    p {
+        color: var(--color-text-muted);
+        margin: 0;
+    }
+
+    .project-grid {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+        gap: var(--space-md);
+    }
+</style>

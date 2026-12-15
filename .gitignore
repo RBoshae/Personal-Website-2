@@ -1,9 +1,24 @@
-# Project dependencies
-node_modules
-package-lock.json
-.cache/
+# Dependencies
+node_modules/
 
-# Build directory
-public/
+# Build output
+dist/
+
+# Astro generated files
+.astro/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Editor files
+.vscode/
+.idea/
+
+# Operating system files
 .DS_Store
-yarn-error.log
+Thumbs.db

@@ -1,0 +1,277 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EducationCard from "../components/EducationCard.astro";
+import AwardCard from "../components/AwardCard.astro";
+
+import { site } from "../data/site";
+import { education } from "../data/education";
+import { awards } from "../data/awards";
+---
+
+<BaseLayout
+    title="About | Rick Boshae"
+    description="Learn about Rick Boshae's professional background, engineering philosophy, and technical interests."
+>
+    <section class="introduction">
+        <p class="eyebrow">About Me</p>
+
+        <h1>Engineering with purpose.</h1>
+
+        <p class="lead">
+            I'm a software engineer specializing in C++, Linux,
+            and performance-oriented software development.
+        </p>
+
+        <p>
+            My professional experience spans digital advertising,
+            backend systems, sonar software, and hardware-software
+            integration. I enjoy solving complex engineering problems
+            and building software that is reliable, efficient,
+            and maintainable.
+        </p>
+
+        <p>
+            I currently work at Magnite, where I contribute to the
+            development, maintenance, and performance optimization
+            of backend software supporting digital advertising systems.
+        </p>
+
+        <p>
+            Previously, I worked at L3Harris Ocean Systems, where
+            I progressed from Software Engineer to Senior Software
+            Engineer while developing C++ applications and collaborating
+            with multidisciplinary engineering teams.
+        </p>
+    </section>
+
+    <section>
+        <h2>Engineering Philosophy</h2>
+
+        <p>
+            I believe effective software engineering requires a balance
+            of technical depth, practical problem-solving, curiosity,
+            and attention to long-term maintainability.
+        </p>
+
+        <div class="principles">
+            <article class="principle">
+                <h3>Correctness</h3>
+                <p>
+                    Build software that behaves predictably and
+                    satisfies its intended requirements.
+                </p>
+            </article>
+
+            <article class="principle">
+                <h3>Performance</h3>
+                <p>
+                    Understand system behavior, identify bottlenecks,
+                    and make improvements grounded in measurement.
+                </p>
+            </article>
+
+            <article class="principle">
+                <h3>Maintainability</h3>
+                <p>
+                    Favor clear implementations, thoughtful design,
+                    and sustainable engineering practices.
+                </p>
+            </article>
+
+            <article class="principle">
+                <h3>Continuous Learning</h3>
+                <p>
+                    Approach unfamiliar problems with curiosity,
+                    independence, and a willingness to develop
+                    new technical skills.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section>
+        <h2>Education</h2>
+
+        <div class="education-grid">
+            {
+                education.map((entry) => (
+                    <EducationCard education={entry} />
+                ))
+            }
+        </div>
+    </section>
+
+    <section>
+        <h2>Honors & Awards</h2>
+
+        <div class="awards-grid">
+            {
+                awards.map((award) => (
+                    <AwardCard award={award} />
+                ))
+            }
+        </div>
+    </section>
+    <section>
+        <h2>Current Technical Interests</h2>
+
+        <p>
+            Outside of my professional work, I explore technologies
+            and projects that deepen my understanding of software
+            engineering and computing systems.
+        </p>
+
+        <ul class="interests">
+            <li>Rust and memory-safe systems programming</li>
+            <li>Software architecture and design</li>
+            <li>Performance optimization</li>
+            <li>Linux and self-hosted infrastructure</li>
+            <li>Developer tooling and automation</li>
+            <li>Command-line application development</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Connect</h2>
+
+        <p>
+            Explore my personal engineering projects or connect
+            with me professionally.
+        </p>
+
+        <div class="social-links">
+            <a
+                href={site.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                GitHub
+            </a>
+
+            <a
+                href={site.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                LinkedIn
+            </a>
+        </div>
+    </section>
+</BaseLayout>
+
+<style>
+    .introduction {
+        max-width: 800px;
+    }
+
+    .eyebrow {
+        color: var(--color-accent);
+        font-family: var(--font-mono);
+    }
+
+    h1 {
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        line-height: 1.1;
+        margin-block: var(--space-sm) var(--space-md);
+    }
+
+    h2 {
+        margin-bottom: var(--space-md);
+    }
+
+    .lead {
+        font-size: 1.25rem;
+        color: var(--color-text);
+    }
+
+    p {
+        max-width: 800px;
+        color: var(--color-text-muted);
+        line-height: 1.8;
+    }
+
+    .principles {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, 250px), 1fr)
+        );
+        gap: var(--space-md);
+        margin-top: var(--space-md);
+    }
+
+    .principle,
+    .education-card {
+        padding: var(--space-md);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--border-radius);
+    }
+
+    .principle h3,
+    .education-card h3 {
+        margin-top: 0;
+        color: var(--color-text);
+    }
+
+    .principle p {
+        margin-bottom: 0;
+    }
+
+    .education-card {
+        max-width: 800px;
+    }
+
+    .degree {
+        color: var(--color-accent);
+        font-weight: 600;
+    }
+
+    .muted {
+        color: var(--color-text-muted);
+    }
+
+    .interests {
+        padding-left: var(--space-md);
+        color: var(--color-text-muted);
+        line-height: 2;
+    }
+
+    .social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+        margin-top: var(--space-md);
+    }
+
+    .social-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.75rem 1.5rem;
+        border: 1px solid var(--color-accent);
+        border-radius: var(--border-radius);
+        color: var(--color-accent);
+    }
+
+    .social-links a:hover {
+        background: var(--color-accent);
+        color: var(--color-background);
+        text-decoration: none;
+    }
+
+    .education-grid {
+        display: grid;
+        gap: var(--space-md);
+    }
+
+    .awards-grid {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, 300px), 1fr)
+        );
+        gap: var(--space-md);
+    }
+</style>

@@ -1,0 +1,78 @@
+---
+import type { Education } from "../data/education";
+
+interface Props {
+    education: Education;
+}
+
+const { education } = Astro.props;
+---
+
+<article class="education-card">
+    <h3>{education.institution}</h3>
+
+    <p class="degree">{education.degree}</p>
+
+    <p class="period">
+        {
+            education.startDate
+                ? `${education.startDate} – ${education.endDate}`
+                : education.endDate
+        }
+    </p>
+
+    <div class="distinctions">
+        {
+            education.honors && (
+                <span class="badge">{education.honors}</span>
+            )
+        }
+
+        {
+            education.gpa !== undefined && (
+                <span class="badge">
+                    GPA: {education.gpa.toFixed(2)}
+                </span>
+            )
+        }
+    </div>
+</article>
+
+<style>
+    .education-card {
+        padding: var(--space-md);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--border-radius);
+    }
+
+    h3 {
+        margin-top: 0;
+        color: var(--color-text);
+    }
+
+    .degree {
+        color: var(--color-accent);
+        font-weight: 600;
+    }
+
+    .period {
+        color: var(--color-text-muted);
+        font-size: 0.875rem;
+    }
+
+    .distinctions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+        margin-top: var(--space-md);
+    }
+
+    .badge {
+        padding: 0.375rem 0.75rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--border-radius);
+        color: var(--color-text);
+        font-size: 0.875rem;
+    }
+</style>

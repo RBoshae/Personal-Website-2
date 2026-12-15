@@ -1,0 +1,72 @@
+---
+import { site } from "../data/site";
+
+interface Props {
+    title: string;
+    description?: string;
+    image?: string;
+    noindex?: boolean;
+}
+
+const {
+    title,
+    description = site.description,
+    image,
+    noindex = false,
+} = Astro.props;
+
+const canonicalURL = new URL(
+    Astro.url.pathname,
+    Astro.site ?? Astro.url
+);
+
+const imageURL = image
+    ? new URL(image, Astro.site ?? Astro.url)
+    : undefined;
+---
+
+<title>{title}</title>
+
+<!-- Primary metadata -->
+<meta name="description" content={description} />
+<meta name="author" content={site.author} />
+
+<meta
+    name="robots"
+    content={noindex ? "noindex, nofollow" : "index, follow"}
+/>
+
+<link rel="canonical" href={canonicalURL.href} />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL.href} />
+<meta property="og:locale" content={site.locale} />
+
+{
+    imageURL && (
+        <meta property="og:image" content={imageURL.href} />
+    )
+}
+
+<!-- Twitter / X -->
+<meta
+    name="twitter:card"
+    content={imageURL ? "summary_large_image" : "summary"}
+/>
+
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+
+{
+    imageURL && (
+        <meta name="twitter:image" content={imageURL.href} />
+    )
+}
+
+<!-- Browser appearance -->
+<meta name="theme-color" content="#0f172a" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />

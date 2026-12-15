@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ExperienceCard from "../components/ExperienceCard.astro";
+import { experience } from "../data/experience";
+---
+
+<BaseLayout
+    title="Experience | Rick Boshae"
+    description="Professional software engineering experience in C++, Linux, and backend systems."
+>
+    <section>
+        <h1>Professional Experience</h1>
+
+        <p class="introduction">
+            My professional background in software engineering,
+            backend systems, and software development.
+        </p>
+
+        <div class="timeline">
+            {experience.map((position) => (
+                <ExperienceCard experience={position} />
+            ))}
+        </div>
+    </section>
+</BaseLayout>
+
+<style>
+    h1 {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        margin-bottom: var(--space-sm);
+        letter-spacing: -0.03em;
+    }
+
+    .introduction {
+        color: var(--color-text-muted);
+        max-width: 700px;
+        font-size: 1.125rem;
+        margin-bottom: var(--space-xl);
+    }
+
+    .timeline {
+        display: grid;
+        gap: var(--space-lg);
+    }
+</style>

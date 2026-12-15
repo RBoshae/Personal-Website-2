@@ -1,0 +1,83 @@
+---
+import "../styles/global.css";
+
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SEO from "../components/SEO.astro";
+
+import { site } from "../data/site";
+
+interface Props {
+    title: string;
+    description?: string;
+    image?: string;
+    noindex?: boolean;
+}
+
+const {
+    title,
+    description = site.description,
+    image,
+    noindex = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.language}>
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+
+        <SEO
+            title={title}
+            description={description}
+            image={image}
+            noindex={noindex}
+        />
+    </head>
+
+    <body>
+        <a class="skip-link" href="#main-content">
+            Skip to main content
+        </a>
+
+        <Header />
+
+        <main id="main-content" class="container" tabindex="-1">
+            <slot />
+        </main>
+
+        <Footer />
+    </body>
+</html>
+
+<style>
+    body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    main {
+        flex: 1;
+    }
+
+    .skip-link {
+        position: absolute;
+        top: -100px;
+        left: var(--space-sm);
+        z-index: 1000;
+        padding: var(--space-sm);
+        background: var(--color-accent);
+        color: var(--color-background);
+        border-radius: var(--border-radius);
+        font-weight: 600;
+    }
+
+    .skip-link:focus {
+        top: var(--space-sm);
+    }
+</style>
