@@ -88,6 +88,19 @@ export const skills: SkillCategory[] = [
         ],
     },
     {
+        title: "AI-Assisted Software Engineering",
+        description:
+            "Integrating AI into engineering workflows to accelerate development, investigate technical problems, evaluate design decisions, and improve productivity while maintaining correctness and code quality.",
+        technologies: [
+            "Large Language Models (LLMs)",
+            "AI Coding Agents",
+            "Prompt Engineering",
+            "Context Engineering",
+            "AI-Assisted Debugging",
+            "AI-Assisted Code Review",
+        ],
+    },
+    {
         title: "Currently Exploring",
         description:
             "Expanding my knowledge of memory-safe systems programming, ownership, and concurrency.",
