@@ -20,124 +20,123 @@ const openSourceProjects = projects.filter(
     title="Projects | Rick Boshae"
     description="Explore Rick Boshae's personal software engineering projects, technical experiments, and academic work."
 >
-    <section class="page-introduction">
-        <p class="eyebrow">Portfolio</p>
+    <section class="page-intro">
+        <p class="page-eyebrow">Portfolio</p>
 
-        <h1>Engineering Projects</h1>
+        <h1 class="page-title">
+            Engineering Projects
+        </h1>
 
-        <p class="lead">
+        <p class="page-description">
             A collection of personal projects, technical explorations,
             and academic work reflecting my interests in software
             engineering, systems programming, and technology.
         </p>
     </section>
 
-    <section>
-        <div class="section-heading">
-            <h2>Personal Engineering Projects</h2>
+    <section
+        class="page-section"
+        aria-labelledby="personal-projects-title"
+    >
+        <header class="section-header">
+            <p class="section-eyebrow">
+                Independent Development
+            </p>
 
-            <p>
+            <h2
+                id="personal-projects-title"
+                class="section-title"
+            >
+                Personal Engineering Projects
+            </h2>
+
+            <p class="section-description">
                 Independent projects focused on solving practical
                 problems, exploring technologies, and developing
                 maintainable software solutions.
             </p>
-        </div>
+        </header>
 
         <div class="project-grid">
-            {
-                personalProjects.map((project) => (
-                    <ProjectCard project={project} compact={true} />
-                ))
-            }
+            {personalProjects.map((project) => (
+                <ProjectCard project={project} />
+            ))}
         </div>
     </section>
 
-    {
-        openSourceProjects.length > 0 && (
-            <section>
-                <div class="section-heading">
-                    <h2>Open Source Projects</h2>
+    {openSourceProjects.length > 0 && (
+        <section
+            class="page-section"
+            aria-labelledby="open-source-projects-title"
+        >
+            <header class="section-header">
+                <p class="section-eyebrow">
+                    Collaboration
+                </p>
 
-                    <p>
-                        Contributions to collaborative software
-                        development and open source communities.
-                    </p>
-                </div>
+                <h2
+                    id="open-source-projects-title"
+                    class="section-title"
+                >
+                    Open Source Projects
+                </h2>
 
-                <div class="project-grid">
-                    {
-                        openSourceProjects.map((project) => (
-                            <ProjectCard project={project} compact={true} />
-                        ))
-                    }
-                </div>
-            </section>
-        )
-    }
+                <p class="section-description">
+                    Contributions to collaborative software
+                    development and open source communities.
+                </p>
+            </header>
 
-    <section>
-        <div class="section-heading">
-            <h2>Academic Engineering Projects</h2>
+            <div class="project-grid">
+                {openSourceProjects.map((project) => (
+                    <ProjectCard project={project} />
+                ))}
+            </div>
+        </section>
+    )}
 
-            <p>
+    <section
+        class="page-section"
+        aria-labelledby="academic-projects-title"
+    >
+        <header class="section-header">
+            <p class="section-eyebrow">
+                Engineering Foundations
+            </p>
+
+            <h2
+                id="academic-projects-title"
+                class="section-title"
+            >
+                Academic Engineering Projects
+            </h2>
+
+            <p class="section-description">
                 Selected projects from my computer science education,
                 representing foundational experience in algorithms,
                 embedded systems, databases, and application development.
             </p>
-        </div>
+        </header>
 
         <div class="project-grid">
-            {
-                academicProjects.map((project) => (
-                    <ProjectCard project={project} compact={true} />
-                ))
-            }
+            {academicProjects.map((project) => (
+                <ProjectCard project={project} />
+            ))}
         </div>
     </section>
 </BaseLayout>
 
 <style>
-    .page-introduction {
-        max-width: 800px;
-    }
-
-    .eyebrow {
-        color: var(--color-accent);
-        font-family: var(--font-mono);
-    }
-
-    h1 {
-        font-size: clamp(2.5rem, 6vw, 4rem);
-        line-height: 1.1;
-        margin-block: var(--space-sm) var(--space-md);
-    }
-
-    .lead {
-        font-size: 1.25rem;
-        line-height: 1.8;
-        color: var(--color-text-muted);
-    }
-
-    .section-heading {
-        max-width: 800px;
-        margin-bottom: var(--space-lg);
-    }
-
-    .section-heading h2 {
-        margin-bottom: var(--space-sm);
-    }
-
-    .section-heading p {
-        color: var(--color-text-muted);
-        line-height: 1.8;
-    }
-
     .project-grid {
         display: grid;
-        grid-template-columns: repeat(
-            auto-fit,
-            minmax(min(100%, 320px), 1fr)
-        );
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
         gap: var(--space-md);
+    }
+
+    @media (max-width: 768px) {
+        .project-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
     }
 </style>

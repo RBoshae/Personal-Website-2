@@ -3,17 +3,24 @@ import ProjectCard from "./ProjectCard.astro";
 import { featuredProjects } from "../data/projects";
 ---
 
-<section>
-    <header>
-        <div>
-            <h2>Featured Projects</h2>
+<section aria-labelledby="featured-projects-title">
+    <header class="section-header">
+        <p class="section-eyebrow">
+            Selected Work
+        </p>
 
-            <p>
-                Selected projects from my personal engineering work.
-            </p>
-        </div>
+        <h2
+            id="featured-projects-title"
+            class="section-title"
+        >
+            Featured Projects
+        </h2>
 
-        <a href="/projects/">View all projects →</a>
+        <p class="section-description">
+            Personal engineering projects focused on practical
+            problem-solving, software architecture, and
+            developer productivity.
+        </p>
     </header>
 
     <div class="project-grid">
@@ -21,32 +28,32 @@ import { featuredProjects } from "../data/projects";
             <ProjectCard project={project} compact />
         ))}
     </div>
+
+    <div class="section-footer">
+        <a class="text-link" href="/projects/">
+            View all projects
+            <span aria-hidden="true">&rarr;</span>
+        </a>
+    </div>
 </section>
 
 <style>
-    header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: var(--space-md);
-        margin-bottom: var(--space-lg);
-    }
-
-    h2 {
-        font-size: 2rem;
-        margin-bottom: var(--space-xs);
-    }
-
-    p {
-        color: var(--color-text-muted);
-        margin: 0;
-    }
-
     .project-grid {
         display: grid;
-        grid-template-columns:
-            repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
         gap: var(--space-md);
+    }
+
+    @media (max-width: 960px) {
+        .project-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 640px) {
+        .project-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
     }
 </style>

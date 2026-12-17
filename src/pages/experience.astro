@@ -8,14 +8,21 @@ import { experience } from "../data/experience";
     title="Experience | Rick Boshae"
     description="Professional software engineering experience in C++, Linux, and backend systems."
 >
-    <section>
-        <h1>Professional Experience</h1>
+    <section class="page-intro">
+        <p class="page-eyebrow">Career</p>
 
-        <p class="introduction">
+        <h1 class="page-title">
+            Professional Experience
+        </h1>
+
+        <p class="page-description">
             My professional background in software engineering,
-            backend systems, and software development.
+            backend systems, and performance-oriented software
+            development.
         </p>
+    </section>
 
+    <section aria-label="Employment history">
         <div class="timeline">
             {experience.map((position) => (
                 <ExperienceCard experience={position} />
@@ -25,21 +32,10 @@ import { experience } from "../data/experience";
 </BaseLayout>
 
 <style>
-    h1 {
-        font-size: clamp(2.5rem, 5vw, 4rem);
-        margin-bottom: var(--space-sm);
-        letter-spacing: -0.03em;
-    }
-
-    .introduction {
-        color: var(--color-text-muted);
-        max-width: 700px;
-        font-size: 1.125rem;
-        margin-bottom: var(--space-xl);
-    }
-
     .timeline {
         display: grid;
         gap: var(--space-lg);
+
+        max-width: 960px;
     }
 </style>

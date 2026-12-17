@@ -10,6 +10,20 @@ import FeaturedProjects from "../components/FeaturedProjects.astro";
     description="Software engineer specializing in C++, Linux, backend systems, and performance-oriented software development."
 >
     <Hero />
-    <TechnicalExpertise />
-    <FeaturedProjects />
+
+    <div class="homepage-content">
+        <FeaturedProjects />
+        <TechnicalExpertise />
+    </div>
 </BaseLayout>
+
+<style>
+    .homepage-content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .homepage-content > :global(section + section) {
+        border-top: 1px solid var(--color-border);
+    }
+</style>

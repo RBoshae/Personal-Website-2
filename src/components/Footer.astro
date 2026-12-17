@@ -6,7 +6,13 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
     <div class="container footer-content">
-        <p>&copy; {year} {site.name}</p>
+        <div class="footer-identity">
+            <p class="footer-name">{site.name}</p>
+
+            <p class="copyright">
+                &copy; {year} {site.name}. All rights reserved.
+            </p>
+        </div>
 
         <nav aria-label="Social links">
             <a
@@ -14,7 +20,7 @@ const year = new Date().getFullYear();
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                GitHub
+                GitHub <span aria-hidden="true">↗</span>
             </a>
 
             <a
@@ -22,7 +28,7 @@ const year = new Date().getFullYear();
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                LinkedIn
+                LinkedIn <span aria-hidden="true">↗</span>
             </a>
         </nav>
     </div>
@@ -30,8 +36,10 @@ const year = new Date().getFullYear();
 
 <style>
     .site-footer {
-        border-top: 1px solid var(--color-border);
         margin-top: var(--space-xl);
+
+        background: var(--color-surface);
+        border-top: 1px solid var(--color-border);
     }
 
     .footer-content {
@@ -39,37 +47,60 @@ const year = new Date().getFullYear();
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
-        gap: var(--space-sm);
-        padding-block: var(--space-md);
+        gap: var(--space-md);
+
+        padding-block: var(--space-lg);
     }
 
-    p {
+    .footer-identity {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2xs);
+    }
+
+    .footer-name {
         margin: 0;
-        font-size: 0.875rem;
-        color: var(--color-text-muted);
+
+        color: var(--color-text);
+        font-size: var(--text-base);
+        font-weight: 600;
+    }
+
+    .copyright {
+        margin: 0;
+
+        color: var(--color-text-subtle);
+        font-size: var(--text-xs);
     }
 
     nav {
         display: flex;
+        align-items: center;
+        flex-wrap: wrap;
         gap: var(--space-md);
     }
 
-    a {
+    nav a {
         display: inline-flex;
         align-items: center;
+        gap: var(--space-xs);
+
         min-height: 44px;
-        font-size: 0.875rem;
+
         color: var(--color-text-muted);
+        font-size: var(--text-sm);
+        font-weight: 500;
     }
 
-    a:hover {
+    nav a:hover {
         color: var(--color-accent);
     }
 
     @media (max-width: 600px) {
         .footer-content {
             flex-direction: column;
-            align-items: center;
+            align-items: flex-start;
+            gap: var(--space-sm);
         }
     }
 </style>
