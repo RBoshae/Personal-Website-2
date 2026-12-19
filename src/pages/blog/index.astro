@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatDate, getPosts } from "../../lib/blog";
+
+const posts = await getPosts();
+const sections = [
+    { title: "Articles", entries: posts.filter((post) => !post.data.archived) },
+    { title: "Early notes", entries: posts.filter((post) => post.data.archived) },
+];
+---
+
+<BaseLayout
+    title="Blog | Rick Boshae"
+    description="Rick Boshae’s engineering notes on learning JavaScript, building Huddle with React, and moving this site from Jekyll to Gatsby."
+>
+    <header class="page-intro">
+        <p class="page-eyebrow">Engineering notes</p>
+        <h1 class="page-title">Blog</h1>
+        <p class="page-description">
+            What I learned building software, from my first CSS experiments
+            to a shared task board with React and Firebase.
+        </p>
+    </header>
+
+    {sections.filter(({ entries }) => entries.length > 0).map(({ title, entries }) => (
+        <section>
+            <h2 class="section-eyebrow">{title}</h2>
+            <ul>
+                {entries.map(({ id, data }) => (
+                    <li>
+                        <a href={`/blog/${id}/`}>
+                            <time datetime={data.date.toISOString().slice(0, 10)}>
+                                {formatDate.format(data.date)}
+                            </time>
+                            <div>
+                                <h3>{data.title}</h3>
+                                {!data.archived && <p>{data.description}</p>}
+                            </div>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    ))}
+</BaseLayout>
+
+<style>
+    section + section {
+        padding-top: 0;
+    }
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li + li {
+        border-top: 1px solid var(--color-border);
+    }
+
+    li a {
+        display: grid;
+        grid-template-columns: 9rem minmax(0, 1fr) auto;
+        gap: var(--space-md);
+        align-items: baseline;
+        padding-block: var(--space-md);
+        text-decoration: none;
+    }
+
+    time {
+        color: var(--color-text-muted);
+        font: var(--text-sm) var(--font-mono);
+    }
+
+    h3 {
+        margin: 0;
+        font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+        text-wrap: balance;
+    }
+
+    li p {
+        margin: var(--space-xs) 0 0;
+        color: var(--color-text-muted);
+        max-width: var(--reading-width);
+    }
+
+    li span {
+        font-size: var(--text-xl);
+    }
+
+    li a:is(:hover, :focus-visible) h3 {
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    @media (max-width: 700px) {
+        li a {
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: var(--space-xs) var(--space-sm);
+        }
+
+        time {
+            grid-column: 1 / -1;
+        }
+    }
+</style>

@@ -95,6 +95,23 @@ Portfolio content is maintained in structured TypeScript files.
 | `src/data/projects.ts` | Engineering projects |
 | `src/data/skills.ts` | Technical expertise |
 
+### Blog
+
+Add a Markdown file such as `src/content/blog/build-notes.md` for `/blog/build-notes/`. The index and adjacent article links update automatically.
+
+```md
+---
+title: Build notes
+description: How I investigated a slow build.
+topic: Tooling
+date: 2026-12-19
+---
+
+Start the article here.
+```
+
+Use a unique lowercase, hyphenated filename, ISO publication date, relative images in `./images/` with alt text, and fenced code blocks with a language. Set `archived: true` for early notes. Reserve `legacyPath` for the original Gatsby filename without its extension. See the [migration inventory](docs/blog-migration.md).
+
 ## Development Workflow
 
 1. Create a feature or fix branch.

@@ -1,0 +1,154 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatDate, getPosts, type Post } from "../../lib/blog";
+
+export async function getStaticPaths() {
+    const posts = await getPosts();
+    return posts.map((post, index) => ({
+        params: { id: post.id },
+        props: { post, newer: posts[index - 1], older: posts[index + 1] },
+    }));
+}
+
+interface Props {
+    post: Post;
+    newer?: Post;
+    older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { title, date, description, topic, legacyPath, archived } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${title} | Rick Boshae`} description={description}>
+    <article>
+        <a class="text-link" href="/blog/"><span aria-hidden="true">&larr;</span> All posts</a>
+        <header>
+            <p class="section-eyebrow">{topic}</p>
+            <h1 class="page-title">{title}</h1>
+            <p class="byline">
+                <time datetime={date.toISOString().slice(0, 10)}>{formatDate.format(date)}</time>
+                {legacyPath && <span> · {archived ? "Early note" : "From the archive"}</span>}
+            </p>
+        </header>
+
+        <div class="prose">
+            <Content />
+        </div>
+
+        <nav aria-label="Adjacent posts">
+            {older && <a href={`/blog/${older.id}/`}><span>Older</span>{older.data.title}</a>}
+            {newer && <a href={`/blog/${newer.id}/`}><span>Newer</span>{newer.data.title}</a>}
+        </nav>
+    </article>
+</BaseLayout>
+
+<style>
+    article {
+        max-width: var(--reading-width);
+        margin-inline: auto;
+        padding-top: var(--space-md);
+        overflow-wrap: anywhere;
+    }
+
+    header {
+        margin-block: var(--space-lg);
+        padding-bottom: var(--space-md);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    h1 {
+        text-wrap: balance;
+    }
+
+    .byline {
+        margin: var(--space-sm) 0 0;
+        color: var(--color-text-muted);
+    }
+
+    .prose {
+        font-size: clamp(var(--text-base), 2vw, var(--text-lg));
+    }
+
+    .prose :global(p) {
+        color: var(--color-text);
+        margin-bottom: var(--space-md);
+    }
+
+    .prose :global(h2) {
+        margin-top: var(--space-lg);
+        font-size: var(--text-xl);
+    }
+
+    .prose :global(a) {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+
+    .prose :global(img) {
+        display: block;
+        margin: var(--space-lg) auto;
+        height: auto;
+        border-radius: var(--border-radius-sm);
+    }
+
+    .prose :global(code) {
+        font-size: 0.9em;
+    }
+
+    .prose :global(:not(pre) > code) {
+        background: var(--color-surface-raised);
+        padding: 0.1em 0.25em;
+        border-radius: var(--border-radius-sm);
+    }
+
+    .prose :global(pre) {
+        overflow-x: auto;
+        padding: var(--space-sm);
+        border: 1px solid var(--color-border);
+        border-radius: var(--border-radius);
+        font-size: var(--text-base);
+        line-height: 1.6;
+        margin-block: var(--space-md);
+    }
+
+    .prose :global(blockquote) {
+        margin: var(--space-lg) 0;
+        border-left: 3px solid var(--color-accent);
+        padding-left: var(--space-sm);
+        font-size: var(--text-base);
+    }
+
+    .prose :global(blockquote p) {
+        color: var(--color-text-muted);
+    }
+
+    nav {
+        border-top: 1px solid var(--color-border);
+        padding-top: var(--space-md);
+        margin-top: var(--space-xl);
+        display: flex;
+        gap: var(--space-md);
+    }
+
+    nav a {
+        flex: 1;
+        line-height: 1.4;
+        font-weight: 600;
+    }
+
+    nav span {
+        display: block;
+        margin-bottom: var(--space-xs);
+        font: var(--text-sm) var(--font-mono);
+        color: var(--color-text-muted);
+    }
+
+    @media (max-width: 480px) {
+        nav {
+            flex-direction: column;
+        }
+    }
+</style>

@@ -1,0 +1,18 @@
+---
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+    const posts = await getCollection("blog");
+    return posts.flatMap(({ id, data }) =>
+        data.legacyPath
+            ? [{ params: { legacy: data.legacyPath }, props: { id } }]
+            : []
+    );
+}
+
+interface Props {
+    id: string;
+}
+
+return Astro.redirect(`/blog/${Astro.props.id}/`, 301);
+---
