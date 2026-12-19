@@ -1,4 +1,6 @@
 ---
+import { site } from "../data/site";
+
 const links = [
     { label: "Home", href: "/" },
     { label: "About", href: "/about/" },
@@ -29,6 +31,12 @@ const currentPath = Astro.url.pathname;
                     </a>
                 ))
             }
+            <a
+                class="contact-link"
+                href={`mailto:${site.email}`}
+            >
+                Contact
+            </a>
         </nav>
     </div>
 </header>
@@ -120,6 +128,17 @@ const currentPath = Astro.url.pathname;
         font-weight: 600;
     }
 
+    nav .contact-link {
+        border: 1px solid var(--color-border);
+        color: var(--color-text);
+        font-weight: 600;
+    }
+
+    nav .contact-link:hover {
+        border-color: var(--color-accent);
+        color: var(--color-accent);
+    }
+
     /* Mobile layout */
 
     @media (max-width: 600px) {
@@ -139,6 +158,12 @@ const currentPath = Astro.url.pathname;
         nav a {
             padding-inline: var(--space-2xs);
             font-size: var(--text-sm);
+        }
+    }
+
+    @media (max-width: 600px) {
+        nav .contact-link {
+            grid-column: 1 / -1;
         }
     }
 
