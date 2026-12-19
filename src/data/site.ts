@@ -11,6 +11,8 @@ export const site = {
     locale: "en_US",
     language: "en",
 
+    email: "contact@rickboshae.com",
+
     links: {
         github: "https://github.com/RBoshae",
         linkedin: "https://www.linkedin.com/in/boshae/",
